@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
+name: Bug report
+description: Report observed behavior, affected scope, and available evidence.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report what you know. A missing reproduction, test run, or ownership record
+        does not prevent a bug report; identify what is unknown.
+        Include only information approved for this issue's visibility.
+        Keep credentials, personal data, confidential client details, and private
+        infrastructure references out of public issues.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Business or project scope and source
+      description: |
+        Give the public-safe accountable business/project and affected client/tenant
+        scope from an approved source record. Link that record only if its visibility
+        permits. Otherwise write "private scope - maintainer verification needed" or
+        "unknown - admission needed". Organization ownership alone is not a client binding.
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Affected repository and version
+      description: Provide owner/repository plus the commit SHA, tag, or released version; say unknown where unavailable.
+      placeholder: owner/repository at commit, tag, or version
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Affected environment
+      options:
+        - Unknown
+        - Local development
+        - Test or CI
+        - Staging or preview
+        - Production
+        - Multiple environments
+        - Not applicable
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed and expected behavior
+      description: Describe what happened, what should have happened, and the practical impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction or observation
+      description: Share minimal steps or when the issue was observed. State if it is intermittent or not reproducible; do not rerun a risky action just to fill this field.
+  - type: textarea
+    id: existing_work
+    attributes:
+      label: Existing work and duplicate search
+      description: |
+        Link related issues or PRs that are safe to disclose. State where you searched
+        and the result, or "not checked" with the missing access or context.
+        Reuse existing work when it describes the same issue.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Available evidence and acceptance criteria
+      description: |
+        Add sanitized logs, check or run URLs, timestamps with timezone, or a way to
+        verify a fix. Separate observed results from proposed checks.
+        No test run or external-system access is required to report a bug.
+  - type: textarea
+    id: retry_recovery
+    attributes:
+      label: Retry, unknown outcome, or recovery concerns
+      description: |
+        If an action writes external state, report any retry, duplicate effect,
+        timeout, uncertain outcome, or recovery attempt. A timeout does not prove
+        the action failed. Use "not applicable" or "unknown" where appropriate.

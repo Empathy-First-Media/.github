@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
+name: Change or automation proposal
+description: Define a bounded outcome, ownership, acceptance, and recovery before execution.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a change using the existing source of truth and implementation owner.
+        This form records intent; submitting it does not authorize deployment or
+        access to another account or tenant. Use "unknown - admission needed" for
+        unresolved scope and "not applicable" for fields irrelevant to the change.
+        Include only information approved for this issue's visibility; keep
+        credentials, personal data, confidential client details, and private
+        infrastructure references out of public issues.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Qualified scope and source record
+      description: |
+        Identify the public-safe accountable business/project, affected client/tenant,
+        and existing source record. Keep ownership distinct from the client served.
+        If the reference is private, write "private scope - maintainer verification
+        needed" and arrange verification through the repository's approved private channel.
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target repository and baseline ref
+      description: Give owner/repository and the inspected commit SHA or ref; say unknown if this is an intake request.
+      placeholder: owner/repository at baseline SHA or ref
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Target environment
+      options:
+        - Unknown
+        - Local development
+        - Test or CI
+        - Staging or preview
+        - Production
+        - Multiple environments
+        - Not applicable
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Problem and intended outcome
+      description: |
+        Describe the current problem, the bounded change, affected components,
+        and what would improve. Separate known facts from assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: existing_work
+    attributes:
+      label: Existing work, implementation owner, and duplicate search
+      description: |
+        Link existing issues, PRs, or approved records safe to disclose.
+        State the search and result, or "not checked" with the limitation.
+        Identify the current owning service or team if known; reuse its integration
+        and schedule before proposing a new one.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and evidence plan
+      description: |
+        Define observable completion, relevant tests or read-back checks, and how
+        evidence will identify the actual revision and environment. Planned checks
+        are enough at intake; do not claim checks have run when they have not.
+    validations:
+      required: true
+  - type: textarea
+    id: side_effects
+    attributes:
+      label: Side effects, repeat execution, and unknown outcomes
+      description: |
+        For automation or external writes, identify the trigger, authoritative
+        target identity, and existing business-operation key. Keep transport
+        delivery IDs separate. Define behavior on repeat delivery, concurrency,
+        or a lost response. Explain how the
+        destination is reconciled before retrying an uncertain mutation.
+        Do not invent identifiers or a second operation store.
+        Use "not applicable" or "not designed yet - planning only" as appropriate.
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: Rollout, stop conditions, and recovery
+      description: |
+        Describe a bounded rollout, required permissions or approval, when to stop,
+        and rollback or compensating action with its verification criteria.
+        If reversal is not possible, state the prerequisites and recovery decision.
+        Use "not applicable" or "not designed yet - planning only" as appropriate.
+    validations:
+      required: true
